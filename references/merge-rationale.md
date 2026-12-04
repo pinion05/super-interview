@@ -31,6 +31,10 @@ super-interview는 기존의 유사한 역할을 하는 skill들을 따로 유�
 
 super-interview는 deep-interview의 질문 품질과 readiness 판단은 가져오되, runtime/state 중심 설계는 기본 흐름에 넣지 않는다.
 
+## Interview log
+- discovery 라운드마다 질문, 사용자 답변, 해석/결정, 남은 ambiguity를 `docs/super-interview/interviews/`에 누적한다.
+- interview log는 process artifact고, canonical design artifact는 여전히 spec 하나다. 전체 대화를 그대로 옮기는 transcript와 달리 질문·답변·해석·남은 ambiguity만 남기는 정형 로그다.
+
 ## Why one skill
 - discovery와 design이 분리돼 있으면 handoff friction이 생김
 - 여러 skill에 중복 규칙이 퍼지면 관리 비용과 drift가 커짐

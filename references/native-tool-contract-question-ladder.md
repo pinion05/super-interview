@@ -35,3 +35,15 @@ When the user already prefers self-descriptive native-tool naming, bias the opti
 - Do not jump straight into chunk scorer/reducer internals before the public contract and follow-up boundary are fixed.
 - Do not ask multiple boundary decisions in one message.
 - Do not hide a cache dependency behind implicit agent runtime state unless the user explicitly prefers that trade-off.
+
+## Naming rule for design/spec work on native tools
+
+사용자가 "이제 더이상 CLI 도구가 아니라 LangChain 네이티브 도구"라고 경계를 교정하면, 이후 spec에서는 CLI식 축약 필드명보다 **의도가 드러나는 self-descriptive 이름**을 우선 사용한다.
+
+예:
+- `query`보다 `searchQueryText`
+- `topK`보다 `finalCandidateCount`
+- `ids`보다 `selectedListingIds`
+- `resultHandle`보다 `searchSessionId`처럼 역할이 드러나는 이름
+
+이 규칙은 코드 구현 이전의 설계 문서에도 바로 반영한다. 사용자에게는 개념 문서와 실제 네이티브 도구 계약이 혼동되지 않게 보여야 한다.
