@@ -1,7 +1,7 @@
 ---
 name: super-interview
 description: "구현 전에 요구사항을 명확히 하고, discovery와 design review를 거쳐 승인 가능한 설계 spec으로 수렴시키는 통합 skill."
-version: 1.0.0
+version: 1.1.0
 author: pinion05
 license: MIT
 metadata:
@@ -30,12 +30,7 @@ metadata:
 - 스캐폴딩이나 실행 가능한 구현 행동을 하지 않는다.
 </HARD-GATE>
 
-예외: 사용자가 greenfield 프로젝트에서 "레포 먼저 팔까/만들까"처럼 repository bootstrap을 명시적으로 원하면, 구현 전에도 **빈 repo + 문서-only baseline**은 허용된다. 이때도 실행 가능한 앱/패키지/스캐폴딩은 만들지 않는다.
-- repo 생성 전 이름/visibility를 확인한다.
-- GitHub는 `main`을 README/license 등으로 먼저 초기화해 default branch가 문서 브랜치로 잡히는 것을 막는다.
-- 별도 docs branch(예: `docs/super-interview`)를 만들어 interview/spec만 누적한다.
-- 첫 interview log에는 repo URL, baseline path/branch, repo-first 결정, 아직 미해결된 ambiguity를 기록한다.
-- commit/push 여부는 별도 확인한다.
+예외: 사용자가 greenfield 프로젝트에서 "레포 먼저 팔까/만들까"처럼 repository bootstrap을 명시적으로 원하면, 구현 전에도 **빈 repo + 문서-only baseline**은 허용된다. 이때도 실행 가능한 앱/패키지/스캐폴딩은 만들지 않는다. 절차는 `references/repo-and-docs-modes.md`를 따른다.
 
 이 게이트는 작은 요청에도 적용되지만, 작은 요청은 discovery와 design을 아주 짧게 압축할 수 있다.
 
@@ -50,17 +45,17 @@ metadata:
 - readiness에 도달하기 전에는 설계를 밀어붙이지 않는다.
 - readiness 이후에만 옵션 비교와 설계 합성을 시작한다.
 
-4. canonical artifact는 하나를 기본값으로 유지한다.
-- 기본 산출물은 design spec 한 파일이다.
+3. canonical artifact는 하나를 기본값으로 유지한다.
+- canonical design 산출물은 design spec 한 파일이다. interview file은 process artifact다(아래 4).
 - readiness 판단, discovery notes, assumptions, key entities가 더 필요하면 가능하면 spec 본문이나 appendix에 포함한다.
 
-5. 인터뷰 진행 로그는 별도 파일로 누적한다.
+4. 인터뷰 진행 로그는 별도 파일로 누적한다.
 - 질문을 시작하면 즉시 interview file 경로를 정한다.
 - 각 질문과 각 답변은 매 라운드마다 interview file에 append한다.
 - 최소 단위는 `질문`, `사용자 답변`, `해석/결정`, `남은 ambiguity`다.
 - 이 인터뷰 파일은 process artifact이고, canonical design artifact는 여전히 spec이다.
 
-6. 구현 전 handoff는 하나로 고정한다.
+5. 구현 전 handoff는 하나로 고정한다.
 - spec 승인 전에는 구현으로 가지 않는다.
 - 승인 후 다음 planning 단계는 `writing-plans` 하나만 사용한다.
 
@@ -133,10 +128,8 @@ metadata:
 - brownfield라면 구조와 경계를 fact로 정리
 - 필요하면 외부 리서치로 최신 사실 수집
 - 사용자가 topic을 짧게 말했을 때 이전 세션/다른 과제 맥락을 임의로 끌어오지 않는다. 기준 topic이 불명확하면 한 문장으로 확인하고, 사용자가 “아니/주제 변경”처럼 전제를 교정하면 기존 추정은 즉시 버리고 새 baseline에서 이어간다.
-- 사용자가 `superinterview`처럼 스킬명만 말하고 주제를 주지 않으면, 이전 대화/기억에서 임의 주제를 끌어오지 말고 중립적으로 “어떤 주제로 진행할까?”부터 확인한다.
-- 사용자가 `superinterview`처럼 skill 이름만 호출하고 주제를 주지 않으면, 과거 대화/기억에서 임의 주제를 끌어오지 말고 먼저 “어떤 주제/변경을 인터뷰할까?”만 묻는다.
+- 사용자가 `superinterview`처럼 스킬명·모드명만 말하고 주제를 주지 않으면, 이전 대화/기억에서 임의 주제를 끌어오지 말고 대상 주제만 먼저 확인한다(0. Invocation Anchor).
 - 인터뷰 중 사용자가 “주제 변경”을 말하면 이전 확정사항은 폐기하고 새 주제로 baseline/goal을 다시 잡는다. 단, 여전히 유효하다고 사용자가 명시한 제약만 carry-over한다.
-- 사용자가 `superinterview`처럼 모드명만 말하고 주제를 주지 않으면, 이전 대화나 임의 맥락을 추정하지 말고 먼저 대상 주제를 한 문장으로 확인한다.
 
 brownfield anchoring 규칙:
 - 브랜치, worktree, 산출물이 여러 개 보이면 질문 전에 기준 baseline을 먼저 정한다.
@@ -161,42 +154,18 @@ brownfield anchoring 규칙:
 텍스트 질문과 섞지 않는다.
 사용자가 거절하면 텍스트만으로 계속 진행한다.
 
-### 3.25 Greenfield Repository Bootstrap (선택)
+### 3.1 Repo · docs 운영 모드 (선택)
+사용자가 명시적으로 요청할 때만 켜지는 모드다. 어느 쪽도 구현 전 hard-gate를 해제하지 않으며, 절차는 `references/repo-and-docs-modes.md`를 따른다.
+- greenfield 프로젝트에서 "레포부터 만들까", "repo 먼저 파자", "GitHub 먼저 만들자"처럼 묻는 경우: 빈 repo + 문서-only baseline까지 허용한다(repository bootstrap).
+- 기존 super-interview 산출물이 있는 repo에서 "docs/ 만들자", "문서 정리하자", "docs로 빼자"처럼 요청하는 경우: 새 인터뷰를 다시 시작하지 말고 기존 interview log를 baseline으로 문서-only 정리를 진행한다.
 
-사용자가 greenfield 프로젝트에서 "레포부터 만들까", "repo 먼저 파자", "GitHub 먼저 만들자"처럼 묻는 경우:
-- 레포 생성 자체는 허용할 수 있다.
-- 단, 구현 전 hard-gate는 그대로 유지한다.
-- 허용 범위는 빈 repo, README/라이선스 같은 최소 메타데이터, `docs/super-interview/...` 설계 산출물 저장 공간까지다.
-- 코드, 실행 가능한 스캐폴딩, 패키지 초기화, 프레임워크 선택은 spec 승인 전에는 하지 않는다.
-- GitHub repo를 만들면 empty-repo default-branch pitfall을 피하기 위해 `main`을 먼저 초기화/푸시한 뒤 문서 브랜치나 spec 파일을 추가한다.
-- 사용자에게 repo 이름/visibility 같은 실제 결정 하나만 먼저 묻고, 설계 세부질문과 섞지 않는다.
-
-### 3.3 Post-interview docs consolidation
-
-사용자가 기존 super-interview 산출물이 있는 repo에서 "docs/ 만들자", "문서 정리하자", "docs로 빼자"처럼 요청하면, 새 인터뷰를 다시 시작하지 말고 기존 interview log를 baseline으로 문서-only 정리를 진행한다.
-
-운영:
-- 먼저 target repo/worktree/branch와 `docs/super-interview/interviews/*`를 확인한다.
-- 이미 기록된 결정(예: CLI-first, trace artifact 기본 ON, canonical node/edge contract)을 일반 docs로 승격한다.
-- 최소 문서 세트는 `docs/README.md`, `docs/architecture.md`, `docs/contracts.md`, `docs/cli.md`, `docs/testing.md` 정도로 충분하다.
-- root `README.md`에는 docs index 링크만 추가한다.
-- 코드, 패키지 초기화, 실행 가능한 스캐폴딩은 여전히 금지한다.
-- 문서 안 로컬 링크와 JSON 예시는 커밋 전 검증한다.
-- 이미 존재하는 interview log는 지우거나 요약 덮어쓰기하지 말고 `docs/super-interview/...`에 보존한 채 링크한다.
-- push/PR은 사용자가 명시하지 않으면 하지 않는다.
-
-### 3.5 Interview File 초기화
+### 3.2 Interview File 초기화
 첫 실제 discovery 질문을 던지기 전에 interview file을 만든다.
 
 기본 경로:
 `docs/super-interview/interviews/YYYY-MM-DD-<topic>-interview.md`
 
-운영 규칙:
-- 첫 질문 전에 metadata, baseline, 현재 목표를 먼저 적는다.
-- 질문을 하나 던질 때마다 그 질문 문구를 즉시 append한다.
-- 사용자가 답하면 그 답변을 요약/정규화하지 않은 형태에 가깝게 append한다.
-- 그 다음 `해석/결정`과 `남은 ambiguity`를 짧게 append한 뒤에만 다음 질문으로 넘어간다.
-- 사용자가 전제를 교정하거나 주제를 변경하면, 그 사실도 interview file에 명시적으로 남긴다.
+운영 규칙과 권장 파일 구조는 `references/interview-file.md`를 따른다.
 
 즉, discovery는 채팅 안에서만 진행하지 않고, 매 라운드마다 interview file과 동기화된 상태로 진행한다.
 
@@ -208,12 +177,9 @@ brownfield anchoring 규칙:
 - 한 세부사항만 너무 오래 파지 않도록 breadth control 유지
 
 답변 해석 규칙:
-답변 해석 규칙:
 - 사용자가 제시한 보기와 정확히 매칭되지 않는 shorthand(`A`, `2번 같은 쪽`, `전자`)로 답하면 추정하지 말고, 실제 선택지에 매핑하는 짧은 확인 질문을 한 번 더 한다.
 - 단, 모바일/메신저 입력에서 `22`, `111`처럼 같은 숫자가 반복되고 그 숫자 하나가 유효한 객관식 선택지이면 반복 입력으로 보고 해당 선택지로 처리한다. 인터뷰 로그에는 원문 답변을 그대로 남기고 해석/결정에 “반복 입력으로 N번 선택으로 해석”을 명시한다.
-- 사용자가 답 대신 질문의 전제(branch, baseline, artifact, 목표 이해)를 교정하면 그것을 우선 context/constraint 업데이트로 반영한다.
-- 사용자가 답 대신 질문의 전제(branch, baseline, artifact, 목표 이해)를 교정하면 그것을 우선 context/constraint 업데이트로 반영한다.
-- 사용자가 답 대신 질문의 전제(branch, baseline, artifact, 목표 이해)를 교정하면 그것을 우선 context/constraint 업데이트로 반영한다.
+- 반복 숫자 답변 같은 원문 사용자 답변은 interview log에 원문 그대로 보존하고 해석만 명시한다.
 - 사용자가 답 대신 질문의 전제(branch, baseline, artifact, 목표 이해)를 교정하면 그것을 우선 context/constraint 업데이트로 반영한다.
 - 사용자가 “주제 변경”, “아니”, “그게 아니라”처럼 요청 자체를 바꾸면 이전 goal/scope/constraints를 끌고 가지 말고 context를 리셋한다. 단, 여전히 유효한 상위 결정(예: greenfield/기존 repo 여부)만 명시적으로 재확인하거나 유지한다.
 - 전제가 교정된 경우 필요한 사실을 다시 확인한 뒤, 미해결 결정만 이어서 묻는다.
@@ -270,6 +236,10 @@ Brownfield:
 - 추천안을 먼저 제시하고 이유 설명
 - 사용자가 선택하거나 수정 의견을 줄 수 있게 함
 
+greenfield 변환/파이프라인형 도구의 추천 기본값:
+- 변환/파이프라인형 greenfield 도구는 사용자가 달리 말하지 않으면 CLI-first MVP를 우선 제안한다. 이유: black-box 테스트, fixture 비교, 실행 추적이 쉽다.
+- black-box 테스트 중심 개발을 사용자가 선호하면 trace artifact 기본 ON을 먼저 제안한다. 예: `.tool/runs/<timestamp>/`와 `latest` 포인터, `chunks.json`, `entities.json`, `relations.json`, `graph.json`, `run.json`, `logs.txt`.
+
 ### 7. Design Review
 충분히 이해했다고 판단되면 설계를 제시한다.
 다룰 항목:
@@ -283,6 +253,19 @@ Brownfield:
 작은 작업은 condensed design approval 하나로 처리할 수 있다.
 
 설계 중 모순이 드러나면 discovery loop로 되돌아간다.
+
+#### Domain-concept correction during design
+
+사용자가 설계 중 “왜 그 단위를 쓰지?”, “이 도메인은 다른 표현이 더 맞지 않나?”처럼 핵심 모델링 단위를 도전하면 방어하지 말고 즉시 도메인 개념을 재정렬한다.
+
+운영:
+- implementation convenience와 domain contract를 분리한다.
+- 최종 public/canonical contract가 무엇인지 먼저 고정한다.
+- 내부 처리/trace/debug 단위는 provenance 또는 evidence 용도로 낮춘다.
+- 파일명도 구현 냄새보다 도메인 의도를 드러내게 바꾼다.
+- 그 판단을 interview log에 “Follow-up Challenge”와 “Interpretation / Decision”으로 남긴다.
+
+예: GraphRAG 설계에서는 최종 표현 단위가 node/edge다. `chunks.json`을 전면 contract처럼 두지 말고 `source_spans.json` / `evidence_spans.json`처럼 provenance 단위로 둔다. trace 흐름도 `source_spans → node_candidates → edge_candidates → nodes → edges → graph`처럼 node/edge 중심으로 잡는다.
 
 ### 8. Spec Write
 검증된 설계를 canonical spec 파일로 저장한다.
@@ -303,44 +286,40 @@ spec 작성 직후 바로 다듬는다.
 - 다의적 문장을 하나의 해석으로 좁히기
 
 ### 9.5 Delegated Review Before Approval
-사용자가 명시적으로 “위임리뷰”, “위임으로 리뷰”, “delegate review”를 요청하거나, spec이 native tool / public contract / artifact-cache / external dependency boundary를 포함하면 사용자 승인 요청 전에 독립 리뷰를 돌린다.
-
-운영:
-- 최소 2~3개 축으로 분리해 fresh delegate를 사용한다.
-  1. public contract consistency
-  2. implementation feasibility / module boundaries
-  3. artifact-cache security / operations
-- 리뷰어에게 파일 수정 금지를 명시하고 `BLOCKERS / WARNINGS / VERDICT` 형식으로 받는다.
-- blocker가 나오면 approval gate로 가지 말고 spec/README를 먼저 hardening한다.
-- hardening 후 같은 축으로 재위임 리뷰를 한 번 더 돌려 blocker 해소를 확인한다.
-- blocker가 모두 사라진 뒤에만 사용자에게 “승인”을 요청한다.
-
-Native tool spec에서 자주 빠지는 항목은 `references/native-tool-spec-hardening.md`를 참고한다.
-
-### 10. User Review Gate
-사용자가 spec을 검토하도록 요청한다.
+사용자가 명시적으로 “위임리뷰”, “위임으로 리뷰”, “봇리뷰”, “delegate review”, “서브에이전트로 리뷰”, “subagent review”, “다른 에이전트한테 검토시켜”처럼 요청하거나, spec이 native tool / public contract / artifact-cache / external dependency boundary를 포함하면 사용자 승인 요청 전에 독립 리뷰를 돌린다. 위임 리뷰 요청은 승인으로 간주하지 않는다.
 
 권장 병렬 리뷰 축:
-1. contract/spec consistency reviewer
-   - public result와 합의사항 불일치
-   - 비어 있는 public 타입/schema
-   - error/failure contract 누락
-2. implementation feasibility reviewer
-   - module boundary, adapter boundary, dependency/import 가능성
-   - 구현계획으로 넘기기 전에 막히는 타입/데이터 흐름 공백
-3. security/operations reviewer
-   - ID/handle 보안, path traversal, artifact root containment
+1. public contract / spec consistency
+   - 합의된 외부 계약과 README/spec/interview log 사이 모순, public result와 합의사항 불일치
+   - stale text, placeholder, public/private payload drift
+   - 비어 있는 public 타입/schema, error/failure contract 누락
+2. implementation feasibility / module boundary
+   - 실제 import/build boundary, module boundary, adapter boundary, dependency/import 가능성
+   - normalized schema, reducer/scorer root schema, artifact schema
+   - implementation plan에 숨은 결정이 새지 않는지, 구현계획으로 넘기기 전에 막히는 타입/데이터 흐름 공백
+3. security / operations for stateful artifacts
+   - ID/handle 보안, opaque handle, path traversal, artifact root containment, atomic write
    - stale/missing/corrupt artifact 처리
-   - cleanup/retention 운영 공백
+   - cleanup/retention 운영 공백, cleanup policy
 
-운영 규칙:
-- 리뷰어에게 파일을 수정하지 말고 blocker/warning/suggestion/verdict만 내라고 지시한다.
-- controller는 blocker만 좁게 반영하고, scope 확장성 suggestion은 follow-up으로 둔다.
-- 반영 후 같은 축으로 lightweight re-review를 한 번 돌려 blocker 해소를 확인한다.
-- hardening 내용은 interview log에 "Delegated Review Hardening"으로 남기고, canonical spec과 README를 일치시킨다.
-- 반복 숫자 답변 같은 원문 사용자 답변은 interview log에 원문 그대로 보존하고 해석만 명시한다.
+절차:
+1. 현재 spec/README/interview log와 합의된 핵심 결정을 reviewer context에 넣는다.
+2. 최소 2~3개 축으로 분리해 fresh delegate를 병렬 위임한다.
+   - public contract / spec consistency
+   - implementation feasibility / module boundary
+   - security / artifact / operational risk
+3. reviewer에게 파일 수정 금지, 구현 금지, `BLOCKERS / WARNINGS / SUGGESTIONS / VERDICT`만 출력하게 한다.
+4. 리뷰 결과를 합성할 때는 모든 코멘트를 나열하지 말고 **진짜 blocker**만 압축한다.
+   - controller는 blocker만 좁게 반영하고, scope 확장성 suggestion은 follow-up으로 둔다.
+   - 리뷰어가 제기한 optional/nit는 scope 확장하지 말고 suggestions로만 남긴다.
+5. blocker가 있으면 승인 게이트를 통과시키지 않는다. `REVIEW BLOCKED / DEV 방향 OK`처럼 구현 방향과 승인 상태를 분리한다.
+   - 사용자에게 blocker를 짧게 요약하고 “진행” 확인을 받은 뒤 spec/README/interview log를 hardening한다.
+   - blocker 해소는 spec-hardening 단계로 되돌아가서 README/spec/interview log에 반영한 뒤 review gate를 반복한다.
+   - hardening 내용은 interview log에 "Delegated Review Hardening"으로 남기고, canonical spec과 README를 일치시킨다.
+6. 반영 후 같은 축·같은 blocker 목록 기준으로 최소 1회 재위임 리뷰를 돌려 blocker 해소를 확인한다.
+7. 리뷰 결과가 PASS면 review gate로 돌아가 사용자 승인을 기다린다. blocker가 모두 사라진 뒤에만 사용자에게 “승인”을 요청하며, delegated re-review가 PASS여도 사용자 최종 “승인” 전에는 implementation plan(`writing-plans`)으로 가지 않는다.
 
-참고 사례: `references/delegated-spec-review-hardening.md`
+상세 reviewer lane/prompt 패턴은 `references/delegated-design-review.md`, hardening 사례는 `references/delegated-spec-review-hardening.md`, native tool spec에서 자주 빠지는 항목은 `references/native-tool-spec-hardening.md`를 참고한다.
 
 ### 10. User Review Gate
 사용자가 spec을 검토하도록 요청한다.
@@ -350,57 +329,6 @@ Native tool spec에서 자주 빠지는 항목은 `references/native-tool-spec-h
 
 변경 요청이 있으면 반영하고 이 게이트를 반복한다.
 사용자가 승인할 때까지 다음 단계로 넘어가지 않는다.
-
-#### Delegated review gate
-
-사용자가 “위임리뷰”, “위임으로 리뷰”, “봇리뷰”처럼 승인 전 독립 검토를 요청하면 구현 계획으로 넘어가지 않는다.
-
-절차:
-1. 현재 spec/README/interview log와 합의된 핵심 결정을 reviewer context에 넣는다.
-2. 최소 2~3개 독립 reviewer를 병렬 위임한다.
-   - public contract / spec consistency
-   - implementation feasibility / module boundary
-   - security / artifact / operational risk
-3. reviewer는 파일 수정 금지, `BLOCKERS / WARNINGS / VERDICT`만 반환하게 한다.
-4. blocker가 있으면 사용자에게 짧게 요약하고, 사용자가 “진행”하면 spec/README/interview log를 보강한다.
-5. 보강 후 같은 blocker 목록 기준으로 재위임 검증한다.
-6. delegated re-review가 PASS여도 사용자 최종 “승인” 전에는 implementation plan으로 가지 않는다.
-
-#### Delegated spec review gate
-사용자가 “위임으로 리뷰해”, “서브에이전트로 리뷰”, “다른 에이전트한테 검토시켜”처럼 말하면 구현으로 넘어가지 말고 spec review만 위임한다.
-
-운영 규칙:
-- 최소 2~3개 관점으로 병렬 위임한다.
-  - contract/spec consistency
-  - implementation feasibility / module boundaries
-  - artifact/security/operations risk
-- 각 reviewer에게 “파일 수정 금지, 구현 금지, BLOCKERS/WARNINGS/SUGGESTIONS/VERDICT만 출력”을 명시한다.
-- 리뷰 결과를 합성할 때는 모든 코멘트를 나열하지 말고 **진짜 blocker**만 압축한다.
-- blocker가 있으면 승인 게이트를 통과시키지 않는다. `REVIEW BLOCKED / DEV 방향 OK`처럼 구현 방향과 승인 상태를 분리한다.
-- blocker 해소는 spec-hardening 단계로 되돌아가서 README/spec/interview log에 반영한 뒤 review gate를 반복한다.
-- 리뷰어가 제기한 optional/nit는 scope 확장하지 말고 suggestions로만 남긴다.
-- 상세 reviewer lane/prompt 패턴은 `references/delegated-design-review.md`를 참고한다.
-
-### 10.5 Delegated Review Gate (사용자가 위임 리뷰를 요청할 때)
-
-사용자가 spec review gate에서 "위임 리뷰", "위임으로 리뷰해", "subagent review"처럼 말하면, 승인으로 간주하지 않는다. 구현 계획으로 넘어가기 전에 fresh reviewer subagents를 병렬로 보내 spec을 검토한다.
-
-권장 reviewer 축:
-1. public contract / spec consistency
-   - 합의된 외부 계약과 README/spec/interview log 사이 모순
-   - stale text, placeholder, public/private payload drift
-2. implementation feasibility / module boundary
-   - 실제 import/build boundary, normalized schema, reducer/scorer root schema, artifact schema
-   - implementation plan에 숨은 결정이 새지 않는지
-3. security / operations for stateful artifacts
-   - path traversal, opaque handle, artifact root containment, atomic write, stale/missing/corrupt handling, cleanup policy
-
-운영 규칙:
-- reviewer에게 파일 수정 금지와 blocker-only 출력 형식을 명시한다.
-- 리뷰 결과가 PASS면 review gate로 돌아가 사용자 승인을 기다린다.
-- blocker가 나오면 사용자의 "진행" 승인을 받은 뒤 spec/README/interview log를 hardening patch한다.
-- hardening 후 최소 1회 delegated re-review를 돌려 기존 blocker가 해소됐는지 확인한다.
-- PASS 후에도 사용자의 명시적 "승인" 전에는 `writing-plans`로 넘어가지 않는다.
 
 ### 11. Optional Commit
 작업 공간이 git 저장소이고 문서 변경을 커밋하는 흐름이 자연스러울 때만 spec을 커밋한다.
@@ -476,11 +404,6 @@ manifest, config, repo 구조, docs로 명확한 사실은 직접 확인한다.
 - runtime/packaging boundary: in-memory pipeline vs persisted artifacts default
 - 후속 조회 경계: public result를 최소화했다면, cache/session handle을 명시적으로 노출할지(`searchSessionId`) 아니면 암묵 컨텍스트에 숨길지
 
-네이티브 구조화 도구 설계에서 `IDs only + 후속 조회` 경계를 선택했다면, 다음 질문은 보통 handle contract를 바로 고정하는 것이 좋다.
-- 권장 순서: `public result 최소화 여부` → `후속 조회 경계(별도 도구 vs 캐시)` → `handle 노출 방식(searchSessionId vs generic handle vs implicit context)`
-- 가능하면 generic/implicit보다 의도가 드러나는 self-descriptive handle 이름을 먼저 제안한다.
-- 이렇게 해야 spec에서 "캐시를 쓰기로 했지만 agent가 무엇으로 다시 읽는지"가 비지 않는다.
-
 피해야 할 것:
 - 이미 문서에 적힌 목표/비목표를 다시 처음부터 전부 재인터뷰하기
 - 사소한 naming/detail부터 캐묻기
@@ -488,17 +411,7 @@ manifest, config, repo 구조, docs로 명확한 사실은 직접 확인한다.
 
 관련 질문 순서 예시는 `references/native-tool-contract-question-ladder.md`를 본다.
 
-## Naming rule for design/spec work on native tools
-
-사용자가 "이제 더이상 CLI 도구가 아니라 LangChain 네이티브 도구"라고 경계를 교정하면, 이후 spec에서는 CLI식 축약 필드명보다 **의도가 드러나는 self-descriptive 이름**을 우선 사용한다.
-
-예:
-- `query`보다 `searchQueryText`
-- `topK`보다 `finalCandidateCount`
-- `ids`보다 `selectedListingIds`
-- `resultHandle`보다 `searchSessionId`처럼 역할이 드러나는 이름
-
-이 규칙은 코드 구현 이전의 설계 문서에도 바로 반영한다. 사용자에게는 개념 문서와 실제 네이티브 도구 계약이 혼동되지 않게 보여야 한다.
+네이티브 도구의 필드·handle 이름은 CLI식 축약보다 의도가 드러나는 self-descriptive 이름을 우선한다(같은 파일의 Naming rule).
 
 ## Depth Features
 
@@ -558,101 +471,7 @@ Round 8+: Ontologist Mode
 
 ## 권장 spec 구조
 
-```md
-# Design Spec: {title}
-
-## Metadata
-- Mode: quick | standard | deep
-- Type: greenfield | brownfield
-- Baseline: {greenfield는 new project/system, brownfield는 target branch/worktree/artifact}
-- Status: DRAFT | APPROVED
-- Final Ambiguity: {optional}
-
-## Goal
-...
-
-## Scope
-...
-
-## Constraints
-...
-
-## Outputs / Deliverables
-...
-
-## Non-Goals
-...
-
-## Success Criteria
-- [ ] ...
-
-## Existing Context
-...
-
-## Options Considered
-1. ...
-2. ...
-3. ...
-
-## Recommended Design
-### Architecture
-...
-### Components / Boundaries
-...
-### Data Flow
-...
-### Error Handling
-...
-### Testing / Verification
-...
-
-## Assumptions Resolved
-| Assumption | Resolution |
-|------------|------------|
-| ... | ... |
-
-## Key Entities (optional)
-| Entity | Type | Fields | Relationships |
-|--------|------|--------|---------------|
-| ... | ... | ... | ... |
-
-## Appendix: Discovery Notes (optional)
-...
-```
-
-## 권장 interview file 구조
-
-```md
-# Interview Log: {title}
-
-## Metadata
-- Mode: quick | standard | deep
-- Type: greenfield | brownfield
-- Baseline: {target repo/worktree/branch}
-- Topic: {topic}
-
-## Round 1
-### Question
-...
-
-### User Answer
-...
-
-### Interpretation / Decision
-...
-
-### Remaining Ambiguity
-...
-
-## Round 2
-...
-```
-
-운영 원칙:
-- 한 질문-한 답변이 하나의 round다.
-- 질문을 보낸 직후 `Question`을 먼저 적고, 답변 수신 후 `User Answer`를 추가한다.
-- agent가 다음 질문으로 넘어가기 전에 `Interpretation / Decision`과 `Remaining Ambiguity`를 반드시 채운다.
-- 최종 spec으로 수렴된 내용과 인터뷰 로그는 모순되면 안 된다.
+spec 파일은 `templates/design-spec-template.md`를 그대로 따른다.
 
 ## 좋은 패턴
 
@@ -661,21 +480,6 @@ Round 8+: Ontologist Mode
 - 설계는 approval 가능한 단위로 제시한다.
 - spec은 하나의 canonical artifact로 유지한다.
 - ambiguity가 충분히 줄어든 뒤에만 설계 합성으로 넘어간다.
-
-### Domain-concept correction during design
-
-사용자가 설계 중 “왜 그 단위를 쓰지?”, “이 도메인은 다른 표현이 더 맞지 않나?”처럼 핵심 모델링 단위를 도전하면 방어하지 말고 즉시 도메인 개념을 재정렬한다.
-
-운영:
-- implementation convenience와 domain contract를 분리한다.
-- 최종 public/canonical contract가 무엇인지 먼저 고정한다.
-- 내부 처리/trace/debug 단위는 provenance 또는 evidence 용도로 낮춘다.
-- 파일명도 구현 냄새보다 도메인 의도를 드러내게 바꾼다.
-- 그 판단을 interview log에 “Follow-up Challenge”와 “Interpretation / Decision”으로 남긴다.
-
-예: GraphRAG 설계에서는 최종 표현 단위가 node/edge다. `chunks.json`을 전면 contract처럼 두지 말고 `source_spans.json` / `evidence_spans.json`처럼 provenance 단위로 둔다. trace 흐름도 `source_spans → node_candidates → edge_candidates → nodes → edges → graph`처럼 node/edge 중심으로 잡는다.
-- 변환/파이프라인형 greenfield 도구는 사용자가 달리 말하지 않으면 CLI-first MVP를 우선 제안한다. 이유: black-box 테스트, fixture 비교, 실행 추적이 쉽다.
-- black-box 테스트 중심 개발을 사용자가 선호하면 trace artifact 기본 ON을 먼저 제안한다. 예: `.tool/runs/<timestamp>/`와 `latest` 포인터, `chunks.json`, `entities.json`, `relations.json`, `graph.json`, `run.json`, `logs.txt`.
 
 ## 나쁜 패턴
 

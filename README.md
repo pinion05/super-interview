@@ -25,6 +25,7 @@ super-interview는 아래 두 단계를 하나의 흐름으로 합친다.
 - 추천안을 제시하고 trade-off를 설명
 - architecture / boundaries / data flow / error handling / verification까지 담은 design spec 작성
 - 사용자가 승인하기 전까지 구현으로 넘어가지 않음
+- 사용자가 위임 리뷰를 요청하거나 spec이 native tool / public contract 경계를 포함하면, 승인 전에 독립 리뷰를 거침
 
 ## Hard gate
 
@@ -39,6 +40,12 @@ super-interview는 아래 두 단계를 하나의 흐름으로 합친다.
 
 - `SKILL.md` — canonical workflow source이자 skill definition
 - `templates/design-spec-template.md` — 작성용 spec 템플릿
+- `references/interview-file.md` — interview log의 초기화 규칙과 권장 구조
+- `references/repo-and-docs-modes.md` — 구현 전 예외 모드(greenfield repository bootstrap, post-interview docs consolidation)
+- `references/delegated-design-review.md` — 위임 리뷰의 reviewer lane과 prompt 패턴
+- `references/delegated-spec-review-hardening.md` — 위임 리뷰 후 hardening 절차와 사례
+- `references/native-tool-spec-hardening.md` — native tool spec의 리뷰 축과 hardening 체크리스트
+- `references/native-tool-contract-question-ladder.md` — 개념 문서를 hardening할 때의 질문 순서와 naming rule
 - `references/merge-rationale.md` — 통합 배경과 historical context
 
 세부 규칙이 README와 충돌하면 `SKILL.md`를 기준으로 본다.
@@ -74,9 +81,13 @@ super-interview는 아래 두 단계를 하나의 흐름으로 합친다.
 
 ## Default output
 
-기본 산출물은 하나다.
+canonical design 산출물은 하나다.
 
 - `docs/super-interview/specs/YYYY-MM-DD-<topic>-design.md`
+
+discovery 과정은 process artifact로 함께 누적한다.
+
+- `docs/super-interview/interviews/YYYY-MM-DD-<topic>-interview.md`
 
 필요한 readiness 요약, discovery notes, assumptions, key entities는 가능하면 같은 spec 본문이나 appendix에 포함한다.
 
